@@ -1,0 +1,8 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+websockets>=13.0
+python-multipart>=0.0.12
+google-genai>=3.5.0
+av>=14.0.0
+python-dotenv>=1.0.0
+opencc-python-reimplemented>=0.1.7
