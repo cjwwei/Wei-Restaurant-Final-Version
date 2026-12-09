@@ -13,8 +13,6 @@
 <a id="-繁體中文版"></a>
 ## 🇹🇼 繁體中文版
 
-> 🌐 **切換語言：** [English Version 🇺🇸](#-english-version)
-
 **Wei-Restaurant** 是一個結合 **Expo (React Native / iOS / Android / Web)**、**FastAPI + WebSocket**、**SQLite** 與 **Google Gemini 3.8 Live** 單一模型即時語音對話的「ESG 永續智慧點餐系統」。
 系統支援手機與大螢幕（Kiosk）依「桌號（Session ID）」毫秒級即時同步購物車、碳足跡計算、惜食 8 折優惠推薦與綠色助推（Green Nudge），並可透過語音或手動結帳寫入 SQLite `orders` 訂單資料表。
 
