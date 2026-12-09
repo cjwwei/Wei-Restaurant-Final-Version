@@ -36,39 +36,6 @@
   - 支援手動點擊購物車「送出點餐」或語音說出「點好了／幫我送出訂單／結帳」觸發 `submit_order` 工具，正式寫入 `orders` 資料表並回傳真實訂單編號（`order_id` 與 `WEI-{table}-{id}`）。
 
 ---
-
-### 🏗️ 系統架構圖（4-Layer Architecture）
-
-```mermaid
-flowchart LR
-    subgraph Client["前端客戶端 (Expo SDK 58 · iOS / Android / Web)"]
-        Menu["📱 首頁菜單 (index.tsx)\n分類篩選 · 購物車 · 右上角語音入口"]
-        Voice["💬 AI 語音對話框 (voice.tsx)\n按一下說話 · 文字範例 · 即時氣泡"]
-        Kiosk["🖥️ Kiosk 大螢幕 (kiosk.tsx)\n發光標籤牆 · 候選舞台 · ESG 儀表板"]
-        Ctx["🔄 OrderSessionContext\nWS Pub/Sub · 串流播放器 · 錄音上傳"]
-        Menu <--> Ctx
-        Voice <--> Ctx
-        Kiosk <--> Ctx
-    end
-
-    subgraph Backend["後端樞紐 (FastAPI · Python)"]
-        Hub["Layer 2: main.py\nREST API + WebSocket Room Hub\nHTTP Range 206 · Lifespan 清理"]
-        Engine["Layer 3: voice_engine.py\nGemini 3.8 Live · OpenCC s2twp\nPyAV 解碼 · Function Calling"]
-        Carbon["Layer 4: carbon_engine.py\n碳排基準比較 · 惜食折扣 · Green Nudge"]
-        DB["Layer 1: db.py + SQLite\nmenu (24) · shop_info (10) · orders"]
-        Hub <--> Engine
-        Hub --> Carbon
-        Engine --> DB
-        Carbon --> DB
-        Hub --> DB
-    end
-
-    Gemini[("☁️ Google Gemini 3.8 Live API\nBidirectional Audio + Tools")]
-
-    Ctx <-->|"HTTP REST + WebSocket (/ws/{session_id})"| Hub
-    Engine <-->|"Live API WebSocket (16kHz PCM In / 24kHz PCM Out)"| Gemini
-```
-
 #### 跨平台語音收音與播放策略
 
 | 平台 | 麥克風收音方式 | AI 語音播放方式 |
